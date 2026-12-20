@@ -1,3 +1,6 @@
+// Example of benchmarking the most common features of MECA
+// P.s: This code was used for the benchmark section from the github repo :P
+
 #include <meca.h>
 #include <logger.h>
 

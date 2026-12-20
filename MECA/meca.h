@@ -1,5 +1,8 @@
-#pragma once
+#ifndef EMMA_MECA_H
+#define EMMA_MECA_H
+
 #define MAX_COMPONENTS 16
+#define MAX_PAGE_SIZE 128
 
 
 
@@ -10,15 +13,6 @@
 #include <utility>
 #include <bitset>
 
-#if __has_include("logger.h")
-#include <logger.h>
-#else
-#define Logger(level, sys, msg)
-#define LOGGER_INFO
-#define LOGGER_WARNING
-#define LOGGER_ERROR
-#define LOGGER_FATAL
-#endif
 
 //Logger sys
 #define MECA_SYS "MECA"
@@ -38,28 +32,27 @@ namespace meca {
         template<typename T>
         class SparseRegistry : public ISparseRegistry {
             public:
-            std::vector<entityID> sparse;
+            std::vector<std::vector<entityID>> sparse;
             std::vector<T> dense;
             std::vector<entityID> compact;
 
             inline void insert(entityID id, T&& component) {
                 if(!has(id)) {
-                    if(id >= sparse.size()) sparse.resize(id+1, -1);
-                    sparse[id] = dense.size();
+                    paginated_index(id) = dense.size();
                     dense.push_back(std::move(component));
                     compact.push_back(std::move(id));
                     dense_size++;
                 } else {
-                    dense[sparse[id]] = component;
+                    dense[paginated_index(id)] = component;
                 }
             }
 
-            void del(entityID id) override {
+            inline void del(entityID id) override {
                 if(has(id)) {
-                    dense[sparse[id]] = dense.back();
-                    sparse[compact.back()] = sparse[id];
-                    compact[sparse[id]] = compact.back();
-                    sparse[id] = -1;
+                    dense[paginated_index(id)] = dense.back();
+                    paginated_index(compact.back()) = paginated_index(id);
+                    compact[paginated_index(id)] = compact.back();
+                    paginated_index(id) = -1;
                     dense.pop_back();
                     compact.pop_back();
                     dense_size--;
@@ -67,11 +60,23 @@ namespace meca {
             }
 
             inline T& get(entityID id) {
-                return dense[sparse[id]];
+                return dense[paginated_index(id)];
             }
 
-            constexpr bool has(entityID id) {
-                return ((id < sparse.size()) && (sparse[id] != -1));
+            inline bool has(entityID id) {
+                size_t page_index = id/MAX_PAGE_SIZE;
+                size_t index = id%MAX_PAGE_SIZE;
+                
+                return ((page_index < sparse.size()) && (index < sparse[page_index].size()) && (sparse[page_index][index] != -1));
+            }
+
+            inline entityID& paginated_index(entityID id) {
+                size_t page_index = id/MAX_PAGE_SIZE;
+                size_t index = id%MAX_PAGE_SIZE;
+
+                if(page_index >= sparse.size()) sparse.resize(page_index+1);
+                if(index >= sparse[page_index].size()) sparse[page_index].resize(index+1, -1);
+                return sparse[page_index][index];
             }
         };
 
@@ -100,7 +105,7 @@ namespace meca {
         template<typename T>
         T& get_component_byType(entityID id) {
             SparseRegistry<T> *comp_reg = static_cast<SparseRegistry<T>*>(registry[get_componentType_id<T>()].get());
-            return comp_reg->dense[comp_reg->sparse[id]];
+            return comp_reg->dense[comp_reg->paginated_index(id)];
         }
     }
 
@@ -161,7 +166,7 @@ namespace meca {
         reg->dense.resize(size, default_val);
 
         for(size_t i = 0; i < size; i++) {
-            reg->sparse.push_back(i);
+            reg->paginated_index(i) = i;
             reg->compact.push_back(i);
         }
     }
@@ -293,3 +298,5 @@ namespace meca {
         );
     }
 }
+
+#endif

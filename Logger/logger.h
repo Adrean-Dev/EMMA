@@ -1,4 +1,6 @@
-#pragma once
+#ifndef EMMA_LOGGER_H
+#define EMMA_LOGGER_H
+
 #include <iostream>
 #include <chrono>
 
@@ -18,3 +20,5 @@
 #define TimeShot std::chrono::steady_clock::now
 
 #define elapsed_time(start, end, timeClip) std::chrono::duration_cast<timeClip>(end-start).count()
+
+#endif

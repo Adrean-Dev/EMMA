@@ -1,3 +1,5 @@
+// My first program using MECA c;
+
 #include <meca.h>
 #include <logger.h> //I recommend using Logger for better debugging and output ;)
 #include <string>

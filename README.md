@@ -70,3 +70,8 @@ Logger(LOGGER_INFO, "SUM", duration); //Now you can print out the duration of yo
 MECA (better known as MacMa's Entity Component Architecture :P) will make creating entities fun again! giving you a lot of customizations and optimizations.
 
 This is a header-only library that uses concepts from the Entity Component System, Sparse sets, and so on. These fundamentals gives MECA a solid performance in high number and complexity of entities, but also making it easy to use.
+
+#### How you use it?
+We can split the MECA features in two major groups: Entity and Components functions.
+
+For entities, we only have two functions: `create_entity` and `reset_entity`.

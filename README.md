@@ -72,6 +72,13 @@ MECA (better known as MacMa's Entity Component Architecture :P) will make creati
 This is a header-only library that uses concepts from the Entity Component System, Sparse sets, and so on. These fundamentals gives MECA a solid performance in high number and complexity of entities, but also making it easy to use.
 
 #### How you use it?
-We can split the MECA features in two major groups: Entity and Components functions.
+We can split the MECA features in two major groups: Entity and Components functions. The entities are just plain identifiers, without any functionality; the components are data that can be linked to an entity's identifier, and operations could be done with the components.
 
 For entities, we only have two functions: `create_entity` and `reset_entity`.
+```cpp
+meca::entityID player = meca::create_entity();
+meca::reset_entity(player);
+```
+> The previous code creates a new entity and stores its id in `player`. Next, the player entity is reset.
+
+As you can see, `create_entity` needs no arguments and returns an unique entity id. And `reset_entity` receives an entity id as argument; it deletes all the components associated with the entity and returns nothing.

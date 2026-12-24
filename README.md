@@ -82,3 +82,18 @@ meca::reset_entity(player);
 > The previous code creates a new entity and stores its id in `player`. Next, the player entity is reset.
 
 As you can see, `create_entity` needs no arguments and returns an unique entity id. And `reset_entity` receives an entity id as argument; it deletes all the components associated with the entity and returns nothing.
+
+At the moment, our tiny program doesn't do anything at all, so let's do something more useful! For that, we need to know the components functions.
+
+First, we need to create a struct with the data that will hold our component.
+```cpp
+struct Position {
+   int x = 0;
+   int y = 0;
+};
+```
+Now, we can create our first component type using `create_component`; we are going to add this component to the player entity we created before.
+```cpp
+meca::create_component<Position>(player, {100,200});
+```
+We can preallocate some memory for our component types using `reserve_components`

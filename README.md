@@ -98,5 +98,14 @@ meca::create_component<Position>(player, {100,200});
 ```
 We can preallocate some memory for our component types using `reserve_components` (only use it before creating any component of that type).
 ```cpp
-meca::reserve_components<Position>(10, {0, 0});
+meca::reserve_components<Position>(10, {0, 0}); // The first parameter is the amount of components to preallocate
 ```
+We created a component, but now we want to do stuff with it! Let's use `get_component`, I promise its straightforward.
+```cpp
+meca::get_component<Position>(player).x = 750;
+```
+> It's important to note that `get_component` returns a reference to the component, so you can actually modify and use your components as you like!
+
+If you are liking the way you can access specific components then you are going to love the way you can iterate through your components, for really implement your own systems (as the 'S' in ECS stands for).
+
+First, we have `component_iterator`, that returns a vector that references to the actual components of one type; so you can use a loop to operate with all the components!

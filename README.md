@@ -96,4 +96,7 @@ Now, we can create our first component type using `create_component`; we are goi
 ```cpp
 meca::create_component<Position>(player, {100,200});
 ```
-We can preallocate some memory for our component types using `reserve_components`
+We can preallocate some memory for our component types using `reserve_components` (only use it before creating any component of that type).
+```cpp
+meca::reserve_components<Position>(10, {0, 0});
+```

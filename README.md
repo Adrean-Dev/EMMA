@@ -109,3 +109,22 @@ meca::get_component<Position>(player).x = 750;
 If you are liking the way you can access specific components then you are going to love the way you can iterate through your components, for really implement your own systems (as the 'S' in ECS stands for).
 
 First, we have `component_iterator`, that returns a vector that references to the actual components of one type; so you can use a loop to operate with all the components!
+```cpp
+for(Position &pos : meca::component_iterator<Position>()) {
+   pos.x++;
+   pos.y++;
+}
+```
+
+Right now, I want you to fully focus in this feature, `filter_for`. Like the name says, it's some type of for loop, but created specifically to use only the components you truly need. Let me show you an example to explain myself.
+```cpp
+filter_for<Position, Health>(
+   AND_Included,
+   [](Position &pos, Health &hp) {
+      Logger(LOGGER_INFO, MECA_SYS, "This character has a position of ("<<pos.x<<", "<<pos.y<<") and "<<hp.value<<" of HP.");
+   }
+);
+```
+> The code that was written serves to log the data from entities that have BOTH position AND health; including other components.
+
+The first parameter is the filter, that represents logic gates. Unfortunately, at the moment there is only two type of filters

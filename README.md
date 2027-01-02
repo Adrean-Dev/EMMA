@@ -19,7 +19,7 @@ EMMA is designed to be an easy-to-use and light engine for c++.
 ### 🐞 Logger
 **Something in your code it's not working and you don't know why?**
 
-Logger will give you a helping hand! and you are going to know at any moment what's going on in your c++ programs.
+Logger will give you a helping hand! and you are going to know at any moment what's going on in your c++ programs without a debugger.
 
 This is a simple header-only library that helps you with the debugging.
 
@@ -127,4 +127,14 @@ filter_for<Position, Health>(
 ```
 > The code that was written serves to log the data from entities that have BOTH position AND health; including other components.
 
-The first parameter is the filter, that represents logic gates. Unfortunately, at the moment there is only two type of filters
+The first parameter is the filter, that represents logic gates. Unfortunately, at the moment there is only two type of filters: `AND_Excluded` and `AND_Included`. As previously stated, the AND means that the `filter_for` will iterate through all the entities that have both components and also other components (if you use the `AND_Included`).
+
+Well well... the last thing that we are going to cover is `delete_component`; and it deletes a component from an entity.
+```cpp
+meca::delete_component<Position>(player);
+```
+
+### 🧰 Pokit
+**Don't you see yourself reinventing the wheel every time you want to develop your own projects?**
+
+Pokit gives you a handful amount of tools for developing games!
